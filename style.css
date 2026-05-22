@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Cinzel', 'Georgia', serif;
+    background: #0a0c12;
+    color: #e8e2d4;
+    transition: all 0.4s ease;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* TEXTURA DE FUNDO COM BRASÕES GOT */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' opacity='0.06'%3E%3Cpath fill='none' stroke='%23c49a45' stroke-width='1.5' d='M100 20L130 70L190 75L145 115L165 175L100 140L35 175L55 115L10 75L70 70L100 20Z'/%3E%3Ccircle cx='100' cy='100' r='15' stroke='%23b8863b' stroke-width='1' fill='none'/%3E%3Cpath d='M80 85 L120 85 M100 70 L100 110' stroke='%23aa7c4a' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 85px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body {
+    background: radial-gradient(ellipse at 30% 40%, #1a1e2a, #04060b);
+    background-attachment: fixed;
+}
+
+/* MODO ESCURO - TEMA NOITE DE INVERNO */
+body.dark {
+    background: radial-gradient(ellipse at 70% 20%, #0a0b10, #020203);
+}
+
+body.dark::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150' opacity='0.12'%3E%3Cpath fill='none' stroke='%238b5a2b' stroke-width='1.2' d='M75 15L95 55L140 60L105 95L118 140L75 115L32 140L45 95L10 60L55 55L75 15Z'/%3E%3C/svg%3E");
+    background-size: 70px;
+}
+
+/* HEADER - ESTILO COROA DE FERRO */
+header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    background: rgba(0, 0, 0, 0.75);
+    border-bottom: 3px solid #d4af37;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 215, 0, 0.25);
+    backdrop-filter: blur(4px);
+    position: relative;
+    z-index: 10;
+}
+
+header::after {
+    display: block;
+    letter-spacing: 10px;
+    font-size: 16px;
+    color: #dbb45c;
+    margin-top: 15px;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+#titulo {
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #f3e5ab, #c99f3a, #f7e5b5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+#relogio {
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    background: #1e1f28cc;
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 50px;
+    letter-spacing: 2px;
+    color: #e3c885;
+    border: 1px solid #b4945a;
+    margin-top: 12px;
+    backdrop-filter: blur(2px);
+}
+
+/* MAIN - CARDS */
+main {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    padding: 50px 30px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 5;
+}
+
+/* CARDS ESTILO MEDIEVAL / TRONO DE FERRO */
+.card {
+    width: 460px;
+    background: rgba(12, 15, 22, 0.92);
+    border: 1px solid #b4945a;
+    border-radius: 28px;
+    padding: 28px 24px 35px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 235, 170, 0.15);
+    transition: transform 0.35s ease, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #d4af37, #7a5a2a, #d4af37, #7a5a2a, #d4af37);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.9), 0 0 18px rgba(212, 175, 55, 0.25);
+    border-color: #dfbc72;
+}
+
+/* TÍTULOS DOS CARDS */
+h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ecd58c;
+    text-shadow: 0 2px 6px #2a2418;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #c7a55b;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+/* IMAGENS */
+img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-top: 15px;
+    transition: all 0.4s ease;
+    border: 2px solid #b68b40;
+    box-shadow: 0 5px 18px black;
+}
+
+img:hover {
+    transform: scale(1.02);
+    border-color: #e7c87b;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+/* TEXTO DOS PERSONAGENS */
+p {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #ddd0bc;
+    margin: 18px 0;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.45);
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 40px;
+    letter-spacing: 0.5px;
+}
+
+/* BOTÕES ÉPICOS */
+button {
+    width: 100%;
+    padding: 14px 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2a2a33, #1b1e28);
+    color: #eddbb0;
+    border: 1px solid #a68344;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #3e3e4a, #2a2e3a);
+    transform: scale(1.02);
+    border-color: #e6be6e;
+    color: #ffe4b5;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+}
+
+/* INPUT DE PESQUISA */
+input {
+    width: 90%;
+    padding: 14px 18px;
+    margin: 15px 0 10px;
+    border: 1.5px solid #8f784b;
+    border-radius: 60px;
+    background: #14181f;
+    color: #f5e7cf;
+    font-family: 'Cinzel', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+input:focus {
+    border-color: #eec15a;
+    box-shadow: 0 0 14px #e6b13e;
+    background: #1b212b;
+}
+
+input::placeholder {
+    color: #8b7a5c;
+    font-style: italic;
+}
+
+/* CLASSE DE FOCO (usada pelo JS) */
+.foco {
+    background: #262e3b;
+    border-color: #fad460;
+    transform: scale(1.01);
+}
+
+/* MENSAGEM DA CASA */
+#mensagem {
+    font-size: 0.95rem;
+    color: #ebd494;
+    background: #0f111ac9;
+    padding: 10px 15px;
+    border-left: 3px solid #eebe5e;
+    border-radius: 12px;
+    font-weight: bold;
+    margin: 12px 0;
+    min-height: 65px;
+}
+
+/* ANIMAÇÃO USADA PELO JS */
+.animacao {
+    animation: gotGlow 0.45s ease-in-out;
+}
+
+@keyframes gotGlow {
+    0% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 #f0c674; }
+    50% { transform: scale(1.04); filter: brightness(1.1); box-shadow: 0 0 18px #f5d742; }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1000px) {
+    .card {
+        width: 90%;
+        max-width: 480px;
+    }
+    
+    #titulo {
+        font-size: 40px;
+        letter-spacing: 3px;
+    }
+    
+    img {
+        height: 260px;
+    }
+    
+    h2 {
+        font-size: 28px;
+    }
+    
+    button {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 550px) {
+    header::after {
+        letter-spacing: 5px;
+        font-size: 12px;
+    }
+    
+    #titulo {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    h2 {
+        font-size: 24px;
+    }
+    
+    img {
+        height: 220px;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+    
+    input {
+        font-size: 0.85rem;
+        padding: 10px 15px;
+    }
+}
